@@ -36,6 +36,8 @@ def webServer(port=13331):
       #Content-Type is an example on how to send a header as bytes. There are more!
       outputdata = b"HTTP/1.1 200 OK\r\n"
       outputdata += b"Content-Type: text/html; charset=UTF-8\r\n"
+      outputdata += b"Server: PythonWebsServer\r\n"
+      outputdata += b"Connection: close\r\n"
       outputdata += b"\r\n\r\n"
 
       #Note that a complete header must end with a blank line, creating the four-byte sequence "\r\n\r\n" Refer to https://w3.cs.jmu.edu/kirkpams/OpenCSF/Books/csf/html/TCPSockets.html
@@ -60,6 +62,8 @@ def webServer(port=13331):
       #Fill in start
       outputdata = b"HTTP/1.1 404 Not Found\r\n"
       outputdata += b"Content-Type: text/html; charset=UTF-8\r\n"
+      outputdata += b"Server: PythonWebsServer\r\n"
+      outputdata += b"Connection: close\r\n"
       outputdata += b"\r\n\r\n"
       filedata = "<html><body><h1>404 Not Found</h1></body></html>"
       connectionSocket.send(outputdata + filedata.encode())
